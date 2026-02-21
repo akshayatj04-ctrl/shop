@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VR Character Gallery</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <style>
+    body { margin: 0; }
+  </style>
+</head>
+
+<body>
+
+<a-scene
+  background="color: #cceeff"
+  renderer="colorManagement: true"
+  vr-mode-ui="enabled: true">
+
+  <!-- ASSETS -->
+  <a-assets>
+    <!-- GLB MODELS -->
+    <a-asset-item id="m1" src="3d/Adventurer.glb"></a-asset-item>
+    <a-asset-item id="m2" src="3d/Animated Woman.glb"></a-asset-item>
+    <a-asset-item id="m3" src="3d/Business Man.glb"></a-asset-item>
+    <a-asset-item id="m4" src="3d/Man in Suit.glb"></a-asset-item>
+    <a-asset-item id="m5" src="3d/Suit.glb"></a-asset-item>
+    <a-asset-item id="m6" src="3d/VR Guys.glb"></a-asset-item>
+
+    <!-- IMAGES -->
+    <img id="i1" src="pic/Adventurer_card.png">
+    <img id="i2" src="pic/Animated_Woman_card.png">
+    <img id="i3" src="pic/Business_Man_card.png">
+    <img id="i4" src="pic/Man_in_Suit_card.png">
+    <img id="i5" src="pic/Suit_card.png">
+    <img id="i6" src="pic/VR_Guys_card.png">
+  </a-assets>
+
+  <!-- LIGHTS -->
+  <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+  <a-entity light="type: directional; intensity: 1" position="0 5 3"></a-entity>
+
+  <!-- FLOOR -->
+  <a-plane rotation="-90 0 0" width="10" height="10" color="#dddddd"></a-plane>
+
+  <!-- WALL -->
+  <a-plane position="0 2 -4" width="8" height="4" color="#9b8ccf"></a-plane>
+
+  <!-- MAIN MODEL (ON FLOOR) -->
+  <a-entity
+    id="mainModel"
+    visible="false"
+    position="0 0 -2.5"
+    rotation="0 180 0"
+    scale="1.2 1.2 1.2"
+    animation="property: rotation; to: 0 360 0; loop: true; dur: 7000">
+  </a-entity>
+
+  <!-- IMAGE WALL -->
+  <a-entity position="0 2 -3.99">
+
+    <!-- EACH FRAME -->
+    <a-plane color="#5b2d8b" width="0.75" height="0.75" position="-2 0 0"></a-plane>
+    <a-plane class="thumb clickable" src="#i1" width="0.65" height="0.65"
+             position="-2 0 0.01" data-model="#m1"></a-plane>
+
+    <a-plane color="#5b2d8b" width="0.75" height="0.75" position="-1.2 0 0"></a-plane>
+    <a-plane class="thumb clickable" src="#i2" width="0.65" height="0.65"
+             position="-1.2 0 0.01" data-model="#m2"></a-plane>
+
+    <a-plane color="#5b2d8b" width="0.75" height="0.75" position="-0.4 0 0"></a-plane>
+    <a-plane class="thumb clickable" src="#i3" width="0.65" height="0.65"
+             position="-0.4 0 0.01" data-model="#m3"></a-plane>
+
+    <a-plane color="#5b2d8b" width="0.75" height="0.75" position="0.4 0 0"></a-plane>
+    <a-plane class="thumb clickable" src="#i4" width="0.65" height="0.65"
+             position="0.4 0 0.01" data-model="#m4"></a-plane>
+
+    <a-plane color="#5b2d8b" width="0.75" height="0.75" position="1.2 0 0"></a-plane>
+    <a-plane class="thumb clickable" src="#i5" width="0.65" height="0.65"
+             position="1.2 0 0.01" data-model="#m5"></a-plane>
+
+    <a-plane color="#5b2d8b" width="0.75" height="0.75" position="2 0 0"></a-plane>
+    <a-plane class="thumb clickable" src="#i6" width="0.65" height="0.65"
+             position="2 0 0.01" data-model="#m6"></a-plane>
+
+  </a-entity>
+
+  <!-- CAMERA -->
+  <a-entity camera look-controls
+            position="0 1.6 0"
+            cursor="rayOrigin: mouse"
+            raycaster="objects: .clickable">
+  </a-entity>
+
+</a-scene>
+
+<script>
+  const mainModel = document.querySelector("#mainModel");
+
+  document.querySelectorAll(".thumb").forEach(img => {
+    img.addEventListener("click", () => {
+
+      const modelId = img.getAttribute("data-model");
+
+      mainModel.setAttribute("visible", false);
+      mainModel.removeAttribute("gltf-model");
+
+      setTimeout(() => {
+        mainModel.setAttribute("gltf-model", modelId);
+        mainModel.setAttribute("visible", true);
+      }, 100);
+
+    });
+  });
+</script>
+
+</body>
+</html>
